@@ -1,6 +1,6 @@
 # DUAL LICENSE AGREEMENT
 **Field-Native Works — 816D Phi-Web Key Armor (`256-upgrade`)**
-**Version 1.0 — 1 December 2026**
+**Version 1.1 — 1 December 2026**
 
 Adapted from the Dual License Agreement v4.9 governing the `32_PHI_PHYSICS` corpus.
 This Agreement governs the use, reproduction, modification, distribution, and
@@ -29,8 +29,19 @@ Additional Protocols, and the Rome Statute of the International Criminal Court.
 ## 2. DEFINITIONS
 
 **2.1 "Work"** means all copyrightable material, code, algorithms, mathematical
-formulations, and writings in this repository, including `phi_constants.py`,
-`phi_web.py`, `lwe_armor.py`, `armor.py`, the diagnostics, and this documentation.
+formulations, and writings in this repository, including: the 816D phi-web
+(`phi_constants.py`, `phi_operators.py`, `phi_web.py`, `web_geometry.py`); the LWE
+key-wrap (`lwe_armor.py`); the **static armor** (`armor.py`); the **dynamic 256-bit
+key** (`dynamic.py`); the **seal** (`aes256.py`, `phi_seal.py`); the published test
+vectors (`kat_vectors.json`); the tests; the diagnostics; and this documentation.
+
+**2.1a "Seal"** means the AES-256 (FIPS-197) block cipher with AES-256-CTR
+(SP 800-38A), HMAC-SHA256 (RFC 2104), and HKDF-SHA256 (RFC 5869), as implemented in
+`aes256.py` and `phi_seal.py`.
+
+**2.1b "Dynamic Key"** means the attack-responsive 256-bit key of `dynamic.py`,
+which is bound to the 816D web and re-derives from the web's coherence response to
+a touch.
 
 **2.2 "Natural Person"** means an individual human being acting in a personal,
 non-commercial capacity.
@@ -175,8 +186,9 @@ governs. No claim of lack of notice shall be entertained.
 
 ## 12. TRADEMARK
 
-The mark **PHI-WEB™** is claimed by the Licensor and is subject to the notice in
-`TRADEMARK.md`. The trademark is not licensed for commercial use except under a
+The marks **PHI-WEB™**, **PHI-WEB™ 816D Key Armor**, **PHI-WEB™ Dynamic Key**, and
+**PHI-SEAL™** are claimed by the Licensor and are subject to the notice in
+`TRADEMARK.md`. The trademarks are not licensed for commercial use except under a
 Commercial License.
 
 ---

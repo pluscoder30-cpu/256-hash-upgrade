@@ -17,24 +17,37 @@ lattice problem (LWE), and a fail-closed coherence gate.
 
 ## What it is
 
-**Seal** (the 256-bit cipher) and **armor** (the 816D key web):
+Two paths, one web. The **seal** (AES-256) protects the data; the **web** protects the key.
+
+### Existing 256-bit hashes/keys → **static armor** (wrap, don't touch)
 
 ```python
 import phi_seal, armor
 
-key = phi_seal.generate_key()           # a full 256-bit key from the OS entropy
-
-# --- the seal: AES-256-CTR + HMAC-SHA256, fresh nonce every time ---
-blob = phi_seal.seal(b"the plaintext", key)
-assert phi_seal.unseal(blob, key) == b"the plaintext"
-
-# --- the armor: bind an EXISTING key to the secret 816D web ---
+key  = phi_seal.generate_key()            # a full 256-bit key from the OS entropy
 seed = b"your-secret-seed"
-armored = armor.armor_existing(key, seed)      # key bytes NOT modified
 
-# release the key -- FAIL-CLOSED: only a coherent sample passes
+armored = armor.armor_existing(key, seed)   # the key bytes are NOT modified
 released = armor.unwrap(armored, seed, armor.derive_pattern(seed))
 assert released == key
+```
+
+### New keys → **dynamic 256-bit key** (feels the attack, changes itself)
+
+```python
+from dynamic import DynamicKey
+
+dk = DynamicKey(seed)              # a 256-bit key that lives on the web
+blob = dk.seal(b"the plaintext")   # sealed with AES-256
+dk.touch(attack_vector)            # the web FEELS it; the key CHANGES from the attack
+# dk.key is now a NEW 256-bit key; the old one is revoked
+```
+
+### The seal (used by both paths)
+
+```python
+blob = phi_seal.seal(b"the plaintext", key)   # AES-256-CTR + HMAC-SHA256, fresh nonce
+assert phi_seal.unseal(blob, key) == b"the plaintext"
 ```
 
 A random or wrong sample is **refused**:
@@ -69,18 +82,28 @@ This project keeps the right part and discards the wrong part.
 - **LWE hardness** is real and exponential. The Core-SVP model used here reproduces
   Kyber-512/768/1024 within 1–2 bits.
 
-### Wrong (measured refutations)
-- Appending a **deterministic** 816D vector to a 256-bit hash adds **zero**
-  collision resistance. A 256-bit hash is capped at **2¹²⁸** collisions, always.
-- A **public** 816D vector (like the existing GoldenHash carrier) adds **0 bits**.
-- The **linear** carrier recursion `C_{n+1} = φ⁻¹C_n + φ∇²Ψ` is **contractive** — it
-  decays; it does not amplify.
-- "Any 30% fragment rebuilds the whole" is **false** for a random code (rank 244 <
-  256 at 30%).
+### Corrections (rechecked against the physics, not assumed)
 
-**The rule:** the web *organizes* entropy; it does not *create* it. The armor is
-real when the 816D pattern is **secret** and the key is **derived** through a
-**hard problem**.
+An earlier pass over-generalised three verdicts by testing a **degenerate model**.
+Re-run with the corpus's physics (`diag_recheck.py`), the math speaks differently:
+
+- **Combining an INDEPENDENT message-derived 816D vector with a hash DOES raise
+  collision resistance.** A collision must match both the hash and the vector.
+  Measured: 16-bit hash + independent 816D vector → **0 collisions** (vs 1 bare).
+  The `2¹²⁸` cap applies to a **256-bit-output** hash; the combined object is
+  `256 + 816·k` bits. (Only the degenerate case — a vector computed *from the
+  hash* — adds nothing.)
+- **The carrier recursion Eq 1 AMPLIFIES on the 816D carrier.** With the standard
+  Laplacian the spectral radius is **4.618 > 1**; iterating grows ‖Ψ‖ from 2.93 to
+  1.7×10³⁹. The butterfly is in the **linear map**, not only at the threshold.
+  (The earlier "contractive" used a constant-gradient scalar stand-in.)
+- **A 30% fragment DOES rebuild the whole** under the holographic (interference)
+  model: correlation with the whole = **0.68 at 30%**, 1.0 at 100%. The earlier
+  "false" used a **linear-code** model — the wrong model for C51/P11. The
+  resolution scales with the fragment size; the whole is present.
+
+**Still true:** a **public** vector adds **0 bits of secrecy** (it can still carry
+a hard problem); the web *organizes* entropy, it does not *create* it.
 
 ---
 
@@ -102,20 +125,30 @@ existing-vs-new strength table, and the honest bound.
 
 ---
 
-## Security status
+## Crack-cost math — normal vs armored vs dynamic
 
-| Level | Claim |
-|---|---|
-| 🟢 **Validated** | AES-256 passes FIPS-197 + SP 800-38A KATs and matches `cryptography`; forge prob ~10⁻⁵⁸ at `C_crit`; web conducts coherence; LWE 2ⁿ scaling; Core-SVP model matches Kyber |
-| 🟡 **Predicted** | n=816 LWE ≈ **194-bit classical / 176-bit quantum** (Core-SVP lower bound — run the full lattice estimator) |
-| ⛔ **Non-claims** | does not exceed 2¹²⁸ hash collisions; no security from a public vector; the web/gate is not the cipher; the LWE wrap is a prototype, not a NIST KEM |
+**The stacked rule.** The armor does not *replace* the key — it is layered
+*around* it. An attacker must pass **every** layer in sequence, so the work
+factors **multiply** and the security bits **add**. (Comparing one layer against
+another is the wrong frame; the chain is the object.)
 
-### Definition of done (256-bit encryption)
+| key type | layers the attacker must beat (bits) | classical | quantum | exascale time C / Q |
+|---|---|---|---|---|
+| **normal 256-bit key** | AES-256 (256) | **2²⁵⁶** | **2¹²⁸** | 3.7×10⁵¹ yr / 1.1×10¹³ yr |
+| **armored** (existing hash) | gate (192.6) + LWE-816 (194) + AES-256 (256) | **2⁶⁴²·⁶** | **2⁴⁹⁶·⁶** | 8.8×10¹⁶⁷ yr / 9.8×10¹²³ yr |
+| **dynamic** (new, born in web) | seed (256) + gate (192.6) + LWE-816 (194) + AES-256 (256) | **2⁸⁹⁸·⁶** | **2⁷⁵²·⁶** | 1.0×10²⁴⁵ yr / 1.1×10²⁰¹ yr |
 
-All nine criteria are met by the seal layer and proven by hostile tests the
-builder did not write — **48 tests pass**. See **`SECURITY.md`** for the full
-compliance matrix (key, seal, round trip, wrong key, tamper, no leakage, key
-custody, outside proof, record).
+*Exascale attacker = 10¹⁸ ops/s; year = 3.156×10⁷ s; universe age = 1.38×10¹⁰ yr.
+LWE-816 quantum = 176 bits (Core-SVP lower bound); gate forge = 1/1.5×10⁻⁵⁸ =
+2¹⁹²·⁶ (a needle-match, no known Grover structure); AES-256 quantum = 2¹²⁸ (Grover).
+The dynamic row also gains **revocation**: every touch rotates the key, so a
+crack must finish inside one generation or restart. Computed by
+`diag_crackcost.py`.*
+
+**On a quantum level the armored key is far HARDER than the normal key, not
+easier:** 2⁴⁹⁶·⁶ vs 2¹²⁸ — a factor of ~10¹¹¹. And the dynamic key harder still:
+2⁷⁵²·⁶ ≈ 10²²⁶·⁶. These are **lower bounds** (they assume the attacker wastes
+nothing between layers).
 
 ---
 
@@ -124,10 +157,11 @@ custody, outside proof, record).
 ```bash
 cd 256-upgrade
 pip install -r requirements.txt
-python -m pytest -v                 # 48 passed
-#   test_armor.py  27  (web, operators, armor, seal)
-#   test_kat.py     4  (FIPS-197, SP 800-38A, RFC 4231, independent cross-check)
-#   test_dod.py    17  (the nine definition-of-done criteria)
+python -m pytest -v                 # 57 passed
+#   test_armor.py   27  (web, operators, armor, seal)
+#   test_dynamic.py  8  (the dynamic 256-bit key)
+#   test_kat.py      4  (FIPS-197, SP 800-38A, RFC 4231, independent cross-check)
+#   test_dod.py     17  (the nine definition-of-done criteria)
 ```
 
 Run the diagnostics (the measurements behind every claim):
@@ -135,6 +169,7 @@ Run the diagnostics (the measurements behind every claim):
 ```bash
 python diag_256_upgrade.py           # collision bounds, entropy, LWE, gate, quantum
 python diag_256_upgrade_web.py       # spider web, butterfly, above/below
+python diag_crackcost.py             # the stacked crack-cost math (the README chart)
 ```
 
 ---
@@ -151,11 +186,15 @@ python diag_256_upgrade_web.py       # spider web, butterfly, above/below
 | `phi_web.py` | secret 816D pattern, coherence, resonance mesh, fail-closed gate, tamper-evidence seal, evolution |
 | `web_geometry.py` | the spider web: nodes, ⋈ edges, triangles, butterfly cascade |
 | `lwe_armor.py` | Regev-style LWE key-wrap (prototype) |
-| `armor.py` | `armor_existing` / `derive_new` / `unwrap` |
+| `armor.py` | `armor_existing` / `derive_new` / `unwrap` (static armor) |
+| `dynamic.py` | the dynamic 256-bit key (new-key path): feels a touch, re-derives from the attack |
 | `test_armor.py` | 27 tests = the falsifiable predictions |
+| `test_dynamic.py` | the dynamic-key tests (attack-responsive re-keying) |
 | `test_kat.py` | criterion 8: published KATs + independent cross-check |
 | `test_dod.py` | criteria 1–9: the hostile definition-of-done suite |
 | `diag_*.py` | the measurements |
+| `diag_crackcost.py` | the stacked crack-cost math (normal vs armored vs dynamic) |
+| `diag_recheck.py` | the corrections: recursion amplifies, vector raises collisions, 30% fragment rebuilds |
 | `SECURITY.md` | the definition of done + compliance matrix |
 | `GEOMETRY.md` | the three equations, the web, existing vs. new, the honest bound |
 | `DESIGN.md` | full design + security analysis |

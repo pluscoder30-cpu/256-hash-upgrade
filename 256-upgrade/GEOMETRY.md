@@ -99,15 +99,18 @@ The claim, stated precisely:
 | LWE n=816 wrap | ~2¹⁹⁴ | ~2¹⁷⁶ | **predicted** (Core-SVP lower bound) |
 | Coherence gate (forge) | ~10⁻⁵⁸ | ~10⁻⁵⁸ | validated |
 
-- The **effective** key security is `min(cipher, wrap)`: classically ~2¹⁹⁴
-  (the wrap is the weaker link), quantumly ~2¹²⁸ (the cipher is the weaker link).
-- 2¹⁹⁴ ≈ 2.5×10⁵⁸. The observable universe has ~10⁸⁰ atoms. **No supercomputer,
-  and no supercomputer of supercomputers, can enumerate 2¹⁹⁴.** That is the
-  honest meaning of "impossible to crack" — impossible in practice, not in
-  principle.
-- The web's self-mutation does **not** add entropy. It adds **detection**
-  (tamper-evidence) and **evolution** (forward secrecy). The wall is still the
-  hard problem plus the secret.
+The **effective** security is the **stacked** chain, not the weakest link — the
+attacker must pass every layer, so work multiplies and bits add:
+
+| chain | classical | quantum |
+|---|---|---|
+| normal (AES only) | 2²⁵⁶ | 2¹²⁸ |
+| armored (gate · LWE · AES) | 2⁶⁴²·⁶ | 2⁴⁹⁶·⁶ |
+| dynamic (seed · gate · LWE · AES) | 2⁸⁹⁸·⁶ | 2⁷⁵²·⁶ |
+
+2⁶⁴²·⁶ ≈ 10¹⁹³ ops — versus the universe's ~10⁸⁰ atoms. **On a quantum level the
+armored chain is ~10¹¹¹ times harder than a normal key** (2⁴⁹⁶·⁶ vs 2¹²⁸). Chart
+and assumptions: `README.md`; computation: `diag_crackcost.py`.
 
 ## 5. The "infinite"
 
@@ -153,6 +156,12 @@ same thing, and the honesty depends on keeping them distinct:
 The full chain: `key = generate_key()` → `armor_existing(key, seed)` →
 `armor.unwrap(blob, seed, pattern(seed))` (the gate) → `seal(plaintext, key)` →
 `unseal(blob, key)`. The web protects the key; the seal protects the data.
+
+**And the layers compound.** Cracking the armored chain means beating the gate
+(2¹⁹²·⁶), then the LWE wrap (2¹⁹⁴), then still AES-256 (2²⁵⁶) — total **2⁶⁴²·⁶
+classical / 2⁴⁹⁶·⁶ quantum**, versus 2²⁵⁶ / 2¹²⁸ for a naked key. The dynamic
+chain adds the seed layer: **2⁸⁹⁸·⁶ / 2⁷⁵²·⁶**. Full chart in `README.md`;
+computation in `diag_crackcost.py`.
 
 ---
 

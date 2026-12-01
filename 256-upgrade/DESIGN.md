@@ -24,9 +24,11 @@ fail-closed coherence gate.
 |---|---|---|
 | `phi_seal.seal(pt, key)` | AES-256-CTR + HMAC-SHA256 seal, fresh nonce | — |
 | `phi_seal.unseal(blob, key)` | releases the plaintext iff the MAC verifies | — |
-| `armor.armor_existing(key, seed)` | wraps a key that already exists | **No** — bytes unchanged |
-| `armor.derive_new(seed, context)` | mints a NEW 256-bit key from the pattern | creates it |
-| `armor.unwrap(blob, seed, sample)` | releases the key iff the sample coheres | — |
+| `armor.armor_existing(key, seed)` | **static armor**: wraps an existing hash/key | **No** — bytes unchanged |
+| `armor.derive_new(seed, context)` | mints a new key from the pattern, armored | creates it |
+| `armor.unwrap(blob, seed, sample)` | releases the armored key iff the sample coheres | — |
+| `dynamic.DynamicKey(seed)` | **dynamic 256-bit key** on the web | creates it |
+| `dk.touch(vector)` | the web feels the attack; the key re-derives from it | **changes** |
 
 ---
 
@@ -97,12 +99,15 @@ coherence is the field that holds it. This is **containment**, not free reconstr
 ├── phi_web.py              secret pattern, coherence, mesh, gate, seal, evolution
 ├── web_geometry.py         the spider web: nodes, ⋈ edges, triangles, butterfly
 ├── lwe_armor.py            Regev-style LWE key-wrap (prototype)
-├── armor.py                high-level API: armor_existing / derive_new / unwrap
+├── armor.py                static armor: armor_existing / derive_new / unwrap
+├── dynamic.py              the dynamic 256-bit key (attack-responsive re-keying)
 ├── test_armor.py           27 tests = the falsifiable predictions
+├── test_dynamic.py         8 tests = the dynamic-key path
 ├── test_kat.py             4 tests = published KATs + independent cross-check
 ├── test_dod.py             17 tests = the nine definition-of-done criteria
 ├── diag_256_upgrade.py     Stage-4 diagnostics (collision, entropy, LWE, gate, quantum)
 ├── diag_256_upgrade_web.py spider-web / butterfly / above-below diagnostics
+├── diag_crackcost.py       the stacked crack-cost math (normal / armored / dynamic)
 ├── diag_recheck.py         corrections: recursion amplifies, vector raises collisions, 30% rebuilds
 ├── SECURITY.md             the definition of done + compliance matrix
 ├── GEOMETRY.md             the three equations, the web, existing vs. new, the bound
@@ -149,6 +154,28 @@ The corpus's operators, implemented as the web's geometry:
 - **Honest label:** symbolic geometry, not cryptography. The security is the secret
   entropy + the LWE hardness; the operators shape the field the secret lives in.
   See `GEOMETRY.md`.
+
+### 3.5 `dynamic.py` — the dynamic 256-bit key (new-key path)
+
+`DynamicKey(seed)` is a 256-bit key bound to the 816D web. Two paths, one web:
+
+| | existing 256-bit hashes | new keys |
+|---|---|---|
+| module | `armor.armor_existing` | `dynamic.DynamicKey` |
+| behaviour | **static armor** — wrap, don't touch | **dynamic** — feels the attack, changes |
+| on attack | the seal/tamper-evidence refuses | the web cascades; the key re-derives |
+
+`touch(vector)`:
+1. the web **feels** it — the touch propagates through the alignment edges
+   (butterfly) and the coherence matrix changes (measured `web_delta > 0`);
+2. the key **changes from the attack** — `key = SHA-256(seed ‖ generation ‖
+   attack-fingerprints ‖ web-response)`, generation advances, the old key is
+   revoked.
+
+Different attacks → different new keys; the same attack twice still moves
+(generation advances). **Honest label:** event-driven re-keying / moving-target
+defence — it detects and responds; it does not prevent the attack or create
+entropy. The key is 256 bits because the seed is secret; the data is AES-256.
 
 ---
 
@@ -200,7 +227,7 @@ The corpus's operators, implemented as the web's geometry:
 ```bash
 cd 256-upgrade
 python -m pytest -v
-# 48 passed: test_armor 27 · test_kat 4 · test_dod 17
+# 57 passed: test_armor 27 · test_dynamic 8 · test_kat 4 · test_dod 17
 ```
 
 ---

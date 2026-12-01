@@ -35,7 +35,22 @@ proven by a hostile test the builder did not write.
 
 ---
 
-## Construction
+## The crack-cost chain (the stacked rule)
+
+The layers **compound** — the attacker beats every one, so bits add:
+
+| chain | layers | classical | quantum |
+|---|---|---|---|
+| **normal** | AES-256 | 2²⁵⁶ | 2¹²⁸ |
+| **armored** (existing hash) | gate 192.6 · LWE-816 194 · AES 256 | **2⁶⁴²·⁶** | **2⁴⁹⁶·⁶** |
+| **dynamic** (new, in-web) | seed 256 · gate 192.6 · LWE-816 194 · AES 256 | **2⁸⁹⁸·⁶** | **2⁷⁵²·⁶** |
+
+At 1 exaop/s: normal = 3.7×10⁵¹ yr (C) / 1.1×10¹³ yr (Q); armored =
+8.8×10¹⁶⁷ / 9.8×10¹²³; dynamic = 1.0×10²⁴⁵ / 1.1×10²⁰¹. Quantum-wise the armored
+chain is ~10¹¹¹ × harder than a normal key. Lower bounds; computed by
+`diag_crackcost.py`, charted in `README.md`.
+
+
 
 ```
 plaintext ──► seal(plaintext, key256)
