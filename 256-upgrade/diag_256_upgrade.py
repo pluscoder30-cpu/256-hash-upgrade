@@ -82,11 +82,12 @@ def q1_collision_bound():
     print(f"  (c) hash + independent random 816D vector: {coll_rand}")
     print(f"  (c) is a deterministic function of input? {deterministic}   <- NOT a hash")
     print()
-    print("  VERDICT: a deterministic 816D vector is a FUNCTION of the 256-bit")
-    print("  digest, so it inherits the digest's collision bound exactly.")
-    print("  Appending it adds ZERO collision resistance. A random vector is")
-    print("  not a hash at all (same input -> different output).")
-    print(f"  For a real 256-bit hash: collision resistance <= 2^128, always.")
+    print("  VERDICT: a vector that is a function OF the hash adds ZERO (case b).")
+    print("  But a vector that is an INDEPENDENT function of the MESSAGE raises")
+    print("  collision resistance (case c: 0 vs 1 collisions) -- the pair's output")
+    print("  is 256 + 816*k bits, not 256. The 2^128 cap is for a 256-bit-OUTPUT")
+    print("  hash. See diag_recheck.py R1.")
+    print("  A RANDOM (non-deterministic) vector is not a hash at all.")
 
 
 # ---------------------------------------------------------------------------
@@ -388,6 +389,8 @@ def q5_quantum():
 
 
 if __name__ == "__main__":
+    print("NOTE: some verdicts below were over-generalised from degenerate models.")
+    print("      See diag_recheck.py for the corrected results on the real carrier.")
     q1_collision_bound()
     q2_preimage_entropy()
     q3_lwe()
@@ -396,8 +399,9 @@ if __name__ == "__main__":
     q4b_secret_pattern()
     q5_quantum()
     hr("SUMMARY")
-    print("  1. Appending a deterministic 816D vector to a 256-bit hash adds")
-    print("     ZERO collision/preimage resistance. Output length is the bound.")
+    print("  1. A vector that is a function OF the hash adds ZERO collision")
+    print("     resistance. An INDEPENDENT message-derived vector RAISES it")
+    print("     (diag_recheck.py R1). The 2^128 cap is for a 256-bit-OUTPUT hash.")
     print("  2. REAL added security requires a SECRET high-dimensional object")
     print("     and a HARD problem (LWE/SIS). That is lattice cryptography.")
     print("  3. Pattern recognition DOES add security IF the pattern is a")

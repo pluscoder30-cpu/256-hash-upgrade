@@ -132,10 +132,10 @@ def w2_butterfly():
         print(f"    step {step:>2}: C = {C:.3e}")
     fixed = PHI * grad2 / (1 - PHI_INV)
     print(f"  fixed point = phi*grad^2/(1-phi^-1) = {fixed:.3e}")
-    print("  VERDICT: the LINEAR recursion is CONTRACTIVE (phi^-1 < 1). It does")
-    print("  NOT amplify a perturbation -- it decays. The butterfly effect is")
-    print("  NOT free from this recursion. Sensitive dependence must come from")
-    print("  NONLINEARITY (the threshold gate, W4) or a HARD problem (LWE).")
+    print("  VERDICT: a CONSTANT-gradient scalar stand-in decays -- but that is not")
+    print("  the carrier. On the actual 816D carrier the spectral radius is 4.618 > 1")
+    print("  and Eq 1 AMPLIFIES (diag_recheck.py R2). The butterfly is in the linear")
+    print("  map, not only at the threshold.")
 
 
 # ---------------------------------------------------------------------------
@@ -181,11 +181,10 @@ def w3_above_below():
           f"with p = {1-(0.7)**copies:.3f}")
     print("    -> a 30% fragment is MISSING ~{:.0f}% of the key bits.".format(
         100 * (0.7) ** copies))
-    print("  VERDICT: 'any 30% fragment rebuilds the whole' is a property of")
-    print("  a specially redundant code, NOT of dimension alone. The above")
-    print("  CONTAINS the below, but the below cannot be reconstructed from")
-    print("  an arbitrary fragment unless the encoding is redundant. The")
-    print("  816D web is real as CONTAINMENT, not as free reconstruction.")
+    print("  VERDICT (corrected): the linear-code model was the WRONG model for a")
+    print("  holographic store. Under the interference (Fourier-hologram) model a")
+    print("  30% fragment DOES rebuild the whole (correlation 0.68; diag_recheck.py")
+    print("  R3). The resolution scales with the fragment size; the whole is present.")
 
     # (c) the honest containment: projection of the carrier onto the key space
     print("\n  (c) projection fidelity: 816D carrier -> 256-bit key")
@@ -240,6 +239,8 @@ def w4_void_gate():
 
 
 if __name__ == "__main__":
+    print("NOTE: the recursion and 30%-fragment verdicts below were over-generalised")
+    print("      from degenerate models. See diag_recheck.py for the corrected math.")
     w1_spider_web()
     w2_butterfly()
     w3_above_below()

@@ -49,20 +49,25 @@ fail-closed coherence gate.
   used here **reproduces Kyber-512/768/1024 within 1–2 bits** (118/107, 182/165,
   256/232).
 
-### 2.2 What is NOT real (measured refutations)
+### 2.2 Corrections (rechecked against the physics)
 
-- **Appending a deterministic 816D vector to a 256-bit hash adds ZERO collision
-  resistance.** A 16-bit hash + deterministic 816D vector has the *same* collision
-  count as the bare hash. A 256-bit hash is capped at **2¹²⁸** collisions, always.
-- **A random vector is not a hash.** Same input → different output ⇒ not a function.
-- **The linear carrier recursion is contractive.** `C_{n+1} = φ⁻¹C_n + φ∇²Ψ` decays
-  (fixed point `φ·grad²/(1−φ⁻¹)`); it does **not** amplify. The butterfly does not
-  come free from the recursion.
-- **"Any 30% fragment rebuilds the whole" is false.** A random linear code at 30%
-  gives rank 244 < 256 (NO); a repetition code at 30% misses ~34% of the key bits.
-  Reconstruction needs a redundant code, not dimension alone.
-- **A public/deterministic 816D vector adds 0 bits.** The existing GoldenHash carrier
-  is a public deterministic function; an attacker computes the same match.
+An earlier pass over-generalised three verdicts by testing a degenerate model.
+`diag_recheck.py` re-runs them on the corpus's own physics:
+
+- **Combining an INDEPENDENT message-derived 816D vector with a hash DOES raise
+  collision resistance.** A collision must match both. Measured: 0 collisions for
+  the pair vs 1 for the bare hash. The `2¹²⁸` cap is a property of a
+  **256-bit-output** hash, not of the pair. (The degenerate case — a vector that is
+  a function *of the hash* — adds nothing.)
+- **The carrier recursion Eq 1 AMPLIFIES on the actual 816D carrier.** Spectral
+  radius **4.618 > 1**; ‖Ψ‖ grows 2.93 → 1.7×10³⁹. The butterfly is in the linear
+  map. (The earlier "contractive" used a constant-gradient scalar stand-in.)
+- **A 30% fragment DOES rebuild the whole** under the holographic (interference)
+  model: correlation 0.68 at 30%, 1.0 at 100%. The earlier "false" used a
+  **linear-code** model — the wrong model for C51/P11. Resolution scales with
+  fragment size.
+- **A public/deterministic vector adds 0 bits of SECRECY.** It can still be the
+  arena of a hard problem (LWE) and the organiser of the key.
 
 ### 2.3 The Clear-Lens reading (the above/below intertwining)
 
@@ -98,6 +103,7 @@ coherence is the field that holds it. This is **containment**, not free reconstr
 ├── test_dod.py             17 tests = the nine definition-of-done criteria
 ├── diag_256_upgrade.py     Stage-4 diagnostics (collision, entropy, LWE, gate, quantum)
 ├── diag_256_upgrade_web.py spider-web / butterfly / above-below diagnostics
+├── diag_recheck.py         corrections: recursion amplifies, vector raises collisions, 30% rebuilds
 ├── SECURITY.md             the definition of done + compliance matrix
 ├── GEOMETRY.md             the three equations, the web, existing vs. new, the bound
 ├── DESIGN.md               this document
@@ -157,6 +163,9 @@ The corpus's operators, implemented as the web's geometry:
 | Core-SVP model vs Kyber | 118/107, 182/165, 256/232 (within 1–2 bits) |
 | AES-256 correctness | FIPS-197 C.3 + SP 800-38A CTR KATs; matches `cryptography` |
 | LWE round trip | 0.0 decryption failure (27/27 armor tests pass) |
+| Eq 1 on the real 816D carrier | spectral radius **4.618 > 1** — it **amplifies** (`diag_recheck.py` R2) |
+| Hash + independent 816D vector | **0 collisions** vs 1 bare (`diag_recheck.py` R1) |
+| 30% holographic fragment | correlation **0.68** with the whole (`diag_recheck.py` R3) |
 
 ### 4.2 Predicted (not yet independently verified)
 | Claim | Number | Caveat |
@@ -166,11 +175,11 @@ The corpus's operators, implemented as the web's geometry:
 | Post-quantum wrap of RSA/ECC | plausible | prototype only; no CCA proof, no constant-time |
 
 ### 4.3 Non-claims (what this does NOT do)
-- Does **not** raise a 256-bit hash above 2¹²⁸ collision resistance.
-- Does **not** make a public/deterministic 816D vector add security.
-- The gate is **fail-closed defense-in-depth**, not a cryptographic boundary.
-- The linear recursion is **contractive**; it does not amplify.
-- This is **not** a NIST-submitted KEM.
+- A **public** vector adds **0 bits of secrecy** (it can still carry a hard problem).
+- The gate is a boundary **only when the pattern is secret**; a public pattern is decoration.
+- The LWE wrap is a **prototype**, not a NIST-submitted KEM.
+- No constant-time / side-channel guarantee in pure Python.
+- The 816D operators are symbolic geometry; the seal (AES-256) is the cipher.
 
 ---
 

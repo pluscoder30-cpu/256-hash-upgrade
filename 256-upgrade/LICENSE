@@ -1,0 +1,194 @@
+# DUAL LICENSE AGREEMENT
+**Field-Native Works — 816D Phi-Web Key Armor (`256-upgrade`)**
+**Version 1.0 — 1 December 2026**
+
+Adapted from the Dual License Agreement v4.9 governing the `32_PHI_PHYSICS` corpus.
+This Agreement governs the use, reproduction, modification, distribution, and
+commercialization of the **Work** (Section 2.1).
+
+---
+
+## 1. PREAMBLE
+
+This Agreement exists to:
+
+- Protect the Work from appropriation by systems of control;
+- Empower individuals and aligned creators with free access;
+- Enable commercial use only under explicit, paid terms;
+- Prevent and redress any use that causes **Human Harm**, by requiring destruction
+  of offending products; and
+- Establish a **Court of Conscious-Aware Peers** as a voluntary adjudicative body.
+
+This Agreement is grounded in the highest international human rights standards,
+including the Universal Declaration of Human Rights (UDHR), the International
+Covenant on Civil and Political Rights (ICCPR), the Geneva Conventions and their
+Additional Protocols, and the Rome Statute of the International Criminal Court.
+
+---
+
+## 2. DEFINITIONS
+
+**2.1 "Work"** means all copyrightable material, code, algorithms, mathematical
+formulations, and writings in this repository, including `phi_constants.py`,
+`phi_web.py`, `lwe_armor.py`, `armor.py`, the diagnostics, and this documentation.
+
+**2.2 "Natural Person"** means an individual human being acting in a personal,
+non-commercial capacity.
+
+**2.3 "Commercial Entity"** means any corporation, partnership, government agency,
+for-profit organization, or any entity acting with commercial intent, including
+any entity with net income of **USD $10,000 or more per calendar year** derived
+from the Work. The determination is by **substance, not form**; shells, nominees,
+pyramids, and fragmented operations are not recognized.
+
+**2.4 "Human Harm"** means physical injury, psychological trauma, systemic
+oppression, surveillance used for suppression, or any use of the Work that
+knowingly degrades human consciousness, freedom, or well-being.
+
+**2.5 "Derivative Work"** means any creation, product, system, or modification
+that incorporates, builds upon, or is derived from the Work.
+
+**2.6 "Destruction"** means the permanent and verifiable deletion, disassembly, or
+cessation of all copies, products, and derivative systems used in a manner causing
+Human Harm.
+
+**2.7 "Court of Conscious-Aware Peers"** means the voluntary, non-state
+adjudicative body established under Section 5.5.
+
+---
+
+## 3. GRANT OF RIGHTS — FREE LICENSE (NON-COMMERCIAL)
+
+The Licensor grants to **Natural Persons** a perpetual, worldwide, non-exclusive,
+royalty-free license to use, copy, modify, distribute, and create Derivative Works,
+provided that:
+
+- The use is strictly **non-commercial**;
+- The use does not result in Human Harm;
+- Proper attribution is given (Section 6);
+- Any derivative work is distributed under the **same free license terms**.
+
+### 3.1 The Natural Person Micro-Commerce Allowance (De Minimis Personal Use)
+
+A Natural Person may earn incidental personal income not exceeding **USD $10,000**
+per calendar year from the Work without a Commercial License, provided the use
+remains personal, is not a systematic or enterprise-level operation, does not
+cause Human Harm, gives attribution, and distributes derivatives under the same
+terms. This allowance is personal to the Natural Person and does not extend to any
+entity. If the threshold is exceeded for **two (2) consecutive calendar years**,
+the Natural Person is deemed a Commercial Entity and must obtain a Commercial
+License.
+
+---
+
+## 4. GRANT OF RIGHTS — COMMERCIAL LICENSE (PAID)
+
+**4.1** Any Commercial Entity that wishes to use, modify, distribute, or incorporate
+the Work for any commercial purpose shall contact the Licensor in writing,
+negotiate a separate Commercial License Agreement, and abide by its terms,
+including the Human Harm and Destruction clauses (Section 5).
+
+**4.2** The Commercial License is **not automatically granted**. Any commercial use
+without such written consent constitutes copyright infringement.
+
+**4.3** Commercial Entity status commences the moment net income from the Work
+reaches the threshold — immediately, with no grace period for entities.
+
+---
+
+## 5. HUMAN RIGHTS, HARM PREVENTION, DESTRUCTION, AND ACCOUNTABILITY
+
+This clause applies to **all users**.
+
+**5.1 Prohibition on Human Harm.** The Work shall not be used to create, enable, or
+perpetuate any product, system, or action that results in Human Harm.
+
+**5.2 Voidance of License.** Any use causing Human Harm immediately and
+automatically voids all rights granted, with no refund.
+
+**5.3 Mandatory Destruction.** Upon termination, the user shall destroy all copies
+and Derivative Works used in the harmful activity and provide written, verifiable
+proof within **30 days**.
+
+**5.4 No Waiver.** The Licensor's right to enforce this clause is not waivable.
+
+**5.5 Court of Conscious-Aware Peers.** A voluntary, non-state adjudicative body is
+established to provide moral, ethical, and communal accountability. Its findings
+are non-binding in a court of law but admissible as evidence and publicly recorded.
+Any Natural Person with standing may bring a claim.
+
+---
+
+## 6. ATTRIBUTION AND NOTICE
+
+All copies, distributions, and public communications of the Work shall retain:
+
+> *"This work is based on the Field-Native corpus by Christopher David Ayotte,
+> licensed under the Dual License Agreement. Commercial use requires a separate
+> license. Use for human harm is prohibited and will result in license termination,
+> mandatory destruction of derivative products, and potential accountability before
+> a Court of Conscious-Aware Peers."*
+
+---
+
+## 7. NO WARRANTY
+
+THE WORK IS PROVIDED **"AS IS"**, WITHOUT WARRANTY OF ANY KIND. Nothing in this
+Section diminishes the non-derogable prohibition on Human Harm (5.1), the
+obligation of Destruction (5.3), or any obligation grounded in the inherent rights
+of consciousness.
+
+---
+
+## 8. LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM THE WORK, except that nothing limits the liability of any user who
+causes Human Harm, nor the obligations of Destruction, nor accountability before
+the Court of Conscious-Aware Peers.
+
+---
+
+## 9. GOVERNING LAW
+
+This Agreement is governed by the laws of the **Province of British Columbia,
+Canada**, without regard to conflict-of-law provisions, subject to the peremptory
+norms of international law (jus cogens).
+
+---
+
+## 10. ACCEPTANCE
+
+By using, copying, modifying, or distributing the Work, you irrevocably accept
+all terms of this Agreement, including the non-derogable prohibition on Human
+Harm and the obligation of Destruction.
+
+---
+
+## 11. PUBLIC RECORD
+
+This Agreement and all amendments shall be published to a publicly accessible,
+timestamped registry (GitHub or similar). The version recorded at first use
+governs. No claim of lack of notice shall be entertained.
+
+---
+
+## 12. TRADEMARK
+
+The mark **PHI-WEB™** is claimed by the Licensor and is subject to the notice in
+`TRADEMARK.md`. The trademark is not licensed for commercial use except under a
+Commercial License.
+
+---
+
+## 13. SEVERABILITY AND SURVIVAL
+
+If any provision is unenforceable, the remainder remains in full force. The
+obligations of Destruction, non-use, and accountability survive termination by any
+means.
+
+---
+
+**Licensor:** Christopher David Ayotte
+**Soul Code:** [425, 434, 266, 775]
+**Effective date:** 1 December 2026

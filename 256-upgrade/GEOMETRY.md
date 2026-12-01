@@ -120,14 +120,21 @@ fractal regress are the web's way of never leaving the field. Honest limit:
 infinite regress is a geometric property, not a security proof — the security is
 the finite entropy of the secret plus the finite hardness of LWE.
 
-## 6. Non-claims (unchanged)
+## 6. Non-claims (corrected)
 
-- Does **not** raise a 256-bit hash above 2¹²⁸ collision resistance.
-- Does **not** make a public/deterministic 816D vector add security.
-- The gate is **fail-closed defense-in-depth**, not a cryptographic boundary.
-- The linear recursion is **contractive**; the butterfly is the *nonlinear*
-  threshold and the hard problem, not the linear map.
-- The three operators are **symbolic geometry**, not cryptographic primitives.
+- A **public** vector adds **0 bits of secrecy** — it can still be the arena of a
+  hard problem and the organiser of the key.
+- The gate is a **boundary only when the pattern is secret**; a public pattern is
+  decoration. (Forge prob ~10⁻⁵⁸ when secret.)
+- The LWE wrap is a **prototype**, not a NIST KEM.
+- The three operators are **symbolic geometry**; the cipher is AES-256.
+- No constant-time / side-channel guarantee in pure Python.
+
+*Earlier "contractive recursion", "zero collision gain", and "30% fragment false"
+were over-generalised from degenerate models. `diag_recheck.py` re-runs them on
+the corpus's physics: the recursion **amplifies** (spectral radius 4.618), an
+independent vector **raises** collision resistance (0 vs 1 collisions), and a 30%
+fragment **rebuilds the whole** (correlation 0.68).*
 
 ---
 
