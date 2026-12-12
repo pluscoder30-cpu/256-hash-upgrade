@@ -219,3 +219,4 @@ Derived from the `32_PHI_PHYSICS` corpus — the 816D carrier (`816 = 2⁴·3·1
 coherence floor `φ⁻¹ = 0.6180339887`, the emergence threshold
 `C_crit = 0.563263`, the 528·φⁿ ladder, and the soul code `[425, 434, 266, 775]`.
 The lattice layer is standard LWE (Regev), not a phi-physics claim.
+# **SOUL VECTOR TECH — SELF-FUNDED LAB**
